@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #050505;
+  --color-foreground: #ffffff;
+  --font-display: "Arial Narrow", "Saira Condensed", "Barlow Condensed", Arial, sans-serif;
+  --font-sans: "Inter", "Geist", Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background: #050505;
+  color: #ffffff;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  text-rendering: geometricPrecision;
+}
+
+.bf-display {
+  font-family: var(--font-display);
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.telemetry-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+@keyframes racingBars {
+  0%, 100% {
+    transform: scaleY(0.48);
+    opacity: 0.42;
+  }
+  45% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes racingProgress {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.racing-load-bar {
+  transform-origin: bottom;
+  animation: racingBars 0.82s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.racing-progress {
+  animation: racingProgress 1.05s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes bfMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-25%);
+  }
+}
+
+.bf-marquee {
+  animation: bfMarquee 24s linear infinite;
+  will-change: transform;
+}
+
+.bf-outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(212, 255, 0, 0.5);
+}
+
+.bf-noise::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes bfPulseLine {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.bf-pulse-line {
+  animation: bfPulseLine 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bf-marquee,
+  .bf-pulse-line,
+  .racing-load-bar,
+  .racing-progress {
+    animation: none;
+  }
+}
+
+.math-display .katex-display {
+  margin: 0;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+}
+
+@media print {
+  header,
+  form,
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  main {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  article,
+  section,
+  div {
+    box-shadow: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4ff00;
+}
+
+::selection {
+  background: rgba(212, 255, 0, 0.22);
+  color: #ffffff;
+}

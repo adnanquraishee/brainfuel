@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# BrainFuel — Assignment Solver
 
-## Getting Started
+BrainFuel extracts questions from an assignment (PDF, image, or pasted text), solves each one with AI reasoning constrained to a typed educational block schema, and renders an exam-ready answer sheet you can export to Word, PDF, or JSON.
 
-First, run the development server:
+## How it works
+
+1. **Ingest** — client-side PDF parsing (pdf.js); scanned/weak PDFs and images automatically fall back to Gemini Vision OCR.
+2. **Extract** — deterministic question segmentation: boundaries, subparts, shared context, tables, original numbering.
+3. **Solve** — each question is sent to Gemini 2.5 Pro with output locked to the block schema (formula, calculation, table, final answer, …). If AI is unavailable or a call fails, offline subject engines produce a structured fallback.
+4. **Render** — React block components own every pixel. KaTeX for math, no free-form markdown from the model.
+
+## Setup
+
+```bash
+npm install
+```
+
+Create `.env.local`:
+
+```bash
+AI_API_KEY=your_gemini_api_key   # GEMINI_API_KEY / GOOGLE_API_KEY also work
+```
+
+Without a key the app still runs — solving uses the offline template engines and OCR is disabled.
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- 3D animated landing page (react-three-fiber) with smooth scrolling (Lenis) and motion typography (framer-motion)
+- Per-question solve progress with AI/offline engine attribution
+- Export to **.docx** (real Word document), print-to-PDF, and raw JSON
+- Upload validation: PDF / image / text, 15 MB max
 
-## Learn More
+## Stack
 
-To learn more about Next.js, take a look at the following resources:
+Next.js 16 · React 19 · Tailwind 4 · Zustand · @google/genai · three / @react-three/fiber / drei · Lenis · KaTeX · docx
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Key directories
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/app/api/            extract-file (OCR) and solve-question (AI) routes
+src/modules/            extraction, question segmentation, reasoning orchestrator
+src/engines/            offline subject/answer-type fallback engines
+src/components/blocks/  typed educational block renderers
+src/components/three/   WebGL hero scene
+```
